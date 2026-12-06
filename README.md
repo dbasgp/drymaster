@@ -17,7 +17,7 @@ Edit `data.py`, `assets/` or `build.py`. Never hand-edit `site-*/`, the next bui
 - Images: downloaded from the dba.hk Shopify CDN links inside those pages, converted to WebP in `assets/images/`.
 - Phone and WhatsApp: same numbers as erv.hk (HK) and dryeaz.sg (SG). SG office address from dryeaz.sg.
 
-## Not live yet. Open items
+## Open items
 
 - **Brand name.** "Drymaster" is an existing ceiling-dehumidifier brand in Hong Kong (DM230R-1, sold via HKELE,
   listed in the EMSD energy-label registry). Confirm you have the rights before publishing.
@@ -30,7 +30,12 @@ Edit `data.py`, `assets/` or `build.py`. Never hand-edit `site-*/`, the next bui
 - **UTC55 and UTC68** share the same 800–1000 sq ft cover area in DBA's sheets. Shown as given.
 - No warranty, prices or installation lead times are stated, because none are in the source files.
 
-## Deploy (when approved)
+## Deploy
 
-Static site, no build step on the host. One repo, two Render static sites:
-publish directory `site-hk` for drymaster.hk and `site-sg` for drymaster.sg.
+Repo `dbasgp/drymaster`. Two Render static sites auto-deploy on push to `main`:
+- `drymaster-hk` (srv-dca3ruojo6nc73a46bng), publish dir `site-hk`, https://drymaster-hk.onrender.com
+- `drymaster-sg` (srv-dca3rvh7lnhs73a971lg), publish dir `site-sg`, https://drymaster-sg.onrender.com
+
+Run `python3 build.py` and commit the regenerated `site-*` folders before pushing.
+
+DNS (Crazy Domains) still needs: `www` CNAME to the onrender host, apex A record `216.24.57.1`.
